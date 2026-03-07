@@ -9,12 +9,28 @@ export default function Sidebar({
   active: string;
   onSelect: (id: string) => void;
 }) {
-  const { t, lang } = useI18n();
+  const { t, lang, setLang } = useI18n();
   return (
     <aside className="sidebar">
       <div className="sidebar-header">
         <h1>{t("app.title")}</h1>
         <span className="pill">{lang === "pt" ? "autoexec local" : "local autoexec"}</span>
+        <div className="lang-toggle">
+          <button
+            className={lang === "pt" ? "btn-primary" : "btn-ghost"}
+            onClick={() => setLang("pt")}
+            title={t("lang.pt")}
+          >
+            🇧🇷
+          </button>
+          <button
+            className={lang === "en" ? "btn-primary" : "btn-ghost"}
+            onClick={() => setLang("en")}
+            title={t("lang.en")}
+          >
+            🇬🇧
+          </button>
+        </div>
       </div>
       <nav className="nav">
         {sections.map((section) => (
