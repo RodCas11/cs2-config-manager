@@ -42,19 +42,33 @@ body {
   gap: 18px;
 }
 
+.sidebar-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
 .sidebar h1 {
   font-size: 20px;
   margin: 0;
   letter-spacing: 0.5px;
 }
 
-.nav-list {
+.pill {
+  align-self: flex-start;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.nav {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.nav-item {
+.nav-btn {
   border: 1px solid transparent;
   background: rgba(255, 255, 255, 0.06);
   color: inherit;
@@ -63,9 +77,10 @@ body {
   cursor: pointer;
   text-align: left;
   font-weight: 600;
+  width: 100%;
 }
 
-.nav-item.active {
+.nav-btn.active {
   background: #fff4e6;
   color: #1b1916;
   border-color: #ffd1a6;
@@ -243,9 +258,13 @@ button {
     align-items: center;
   }
 
-  .nav-list {
+  .nav {
     flex-direction: row;
     flex-wrap: wrap;
+  }
+
+  .nav-btn {
+    width: auto;
   }
 
   .split {
