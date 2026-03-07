@@ -1,4 +1,4 @@
-﻿name: Release
+name: Release
 
 on:
   push:
@@ -40,9 +40,15 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $tag = "v${{ steps.get_version.outputs.version }}"
+          $url = "https://api.github.com/repos/${{ github.repository }}/releases/tags/$tag"
           try {
-            gh release view $tag > $null 2>&1
-            "exists=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+            $headers = @{ Authorization = "token $env:GITHUB_TOKEN"; "User-Agent" = "cs2-config-manager" }
+            $resp = Invoke-WebRequest -Uri $url -Headers $headers -Method Get -ErrorAction Stop
+            if ($resp.StatusCode -eq 200) {
+              "exists=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+            } else {
+              "exists=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+            }
           } catch {
             "exists=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           }
