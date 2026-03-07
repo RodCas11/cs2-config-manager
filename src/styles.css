@@ -62,6 +62,18 @@ body {
   background: rgba(255, 255, 255, 0.14);
 }
 
+.lang-toggle {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.lang-toggle button {
+  padding: 6px 8px;
+  border-radius: 8px;
+  line-height: 1;
+}
+
 .nav {
   display: flex;
   flex-direction: column;
@@ -265,6 +277,10 @@ button {
 
   .nav-btn {
     width: auto;
+  }
+
+  .lang-toggle {
+    width: 100%;
   }
 
   .split {
