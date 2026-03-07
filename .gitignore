@@ -1,0 +1,23 @@
+﻿node_modules/
+dist/
+.vscode/
+.DS_Store
+*.log
+*.tmp
+*.cache
+.env
+.env.*
+
+# Rust / Tauri
+src-tauri/target/
+src-tauri/gen/
+
+# Windows artifacts
+*.exe
+*.msi
+
+# Build output
+src-tauri/target/
+
+# Local data
+*.bak

@@ -1,0 +1,30 @@
+﻿{
+  "presets": [
+    {
+      "id": "max_fps",
+      "name": "Maximizar FPS",
+      "values": {
+        "fps_max": "400",
+        "fps_max_ui": "200",
+        "mat_vsync": "0",
+        "r_player_visibility_mode": "1",
+        "r_low_latency": "1",
+        "mat_monitorgamma": "1.6"
+      }
+    },
+    {
+      "id": "casual",
+      "name": "Casual / Visibilidade",
+      "values": {
+        "fps_max": "240",
+        "fps_max_ui": "120",
+        "mat_vsync": "1",
+        "r_player_visibility_mode": "1",
+        "mat_monitorgamma": "1.8",
+        "cl_hud_scale": "0.9",
+        "cl_radar_scale": "0.45",
+        "volume": "0.7"
+      }
+    }
+  ]
+}
