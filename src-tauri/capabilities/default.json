@@ -1,0 +1,43 @@
+{
+  "identifier": "default",
+  "description": "Default permissions for CS2 Config Manager",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:path:default",
+    "dialog:default",
+    "fs:default",
+    "fs:scope",
+    "fs:allow-read-text-file",
+    "fs:allow-write-text-file",
+    "fs:allow-exists",
+    "fs:allow-read-dir",
+    "fs:allow-mkdir",
+    "fs:allow-stat",
+    "fs:allow-remove"
+  ],
+  "scopes": {
+    "fs": {
+      "allow": [
+        "C:/**/steamapps/common/Counter-Strike Global Offensive/game/csgo/cfg/**",
+        "D:/**/steamapps/common/Counter-Strike Global Offensive/game/csgo/cfg/**",
+        "E:/**/steamapps/common/Counter-Strike Global Offensive/game/csgo/cfg/**",
+        "C:/**/steamapps/**",
+        "D:/**/steamapps/**",
+        "E:/**/steamapps/**",
+        "C:/**/userdata/**",
+        "D:/**/userdata/**",
+        "E:/**/userdata/**",
+        "C:/Program Files (x86)/Steam/**",
+        "C:/Program Files/Steam/**",
+        "C:/Steam/**",
+        "D:/Steam/**",
+        "D:/SteamLibrary/**",
+        "E:/Steam/**",
+        "E:/SteamLibrary/**",
+        "$APPDATA/**",
+        "$LOCALDATA/**"
+      ]
+    }
+  }
+}

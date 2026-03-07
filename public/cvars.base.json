@@ -1,0 +1,888 @@
+﻿{
+  "version": "0.1",
+  "categories": [
+    {
+      "id": "binds",
+      "label": "Binds",
+      "description": "Teclas e atalhos",
+      "items": [
+        {
+          "name": "bind",
+          "description": "Binds personalizados",
+          "type": "bind",
+          "category": "binds"
+        }
+      ]
+    },
+    {
+      "id": "hud",
+      "label": "HUD",
+      "description": "Radar e interface",
+      "items": [
+        {
+          "name": "cl_hud_scale",
+          "description": "Escala do HUD",
+          "type": "float",
+          "default": "0.85",
+          "range": [0.5, 1.0],
+          "category": "hud"
+        },
+        {
+          "name": "cl_hud_color",
+          "description": "Cor do HUD",
+          "type": "int",
+          "default": "0",
+          "category": "hud"
+        },
+        {
+          "name": "cl_radar_scale",
+          "description": "Escala do radar",
+          "type": "float",
+          "default": "0.35",
+          "range": [0.25, 1.0],
+          "category": "hud"
+        },
+        {
+          "name": "cl_radar_always_centered",
+          "description": "Radar centralizado",
+          "type": "bool",
+          "default": "0",
+          "category": "hud"
+        },
+        {
+          "name": "cl_radar_rotate",
+          "description": "Radar rotaciona",
+          "type": "bool",
+          "default": "1",
+          "category": "hud"
+        },
+        {
+          "name": "cl_radar_icon_scale_min",
+          "description": "Radar icons",
+          "type": "float",
+          "default": "0.6",
+          "category": "hud"
+        },
+        {
+          "name": "hud_showtargetid",
+          "description": "Mostrar alvo",
+          "type": "bool",
+          "default": "1",
+          "category": "hud"
+        },
+        {
+          "name": "cl_showloadout",
+          "description": "Mostrar loadout",
+          "type": "bool",
+          "default": "1",
+          "category": "hud"
+        },
+        {
+          "name": "cl_inventory_radial_immediate_select",
+          "description": "Inventario radial imediato",
+          "type": "bool",
+          "default": "0",
+          "category": "hud"
+        },
+        {
+          "name": "cl_inventory_radial_tap_to_cycle",
+          "description": "Inventario radial tap",
+          "type": "bool",
+          "default": "1",
+          "category": "hud"
+        },
+        {
+          "name": "safezonex",
+          "description": "Safezone horizontal",
+          "type": "float",
+          "default": "0.95",
+          "category": "hud"
+        },
+        {
+          "name": "safezoney",
+          "description": "Safezone vertical",
+          "type": "float",
+          "default": "0.95",
+          "category": "hud"
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "label": "Video",
+      "description": "Resolucao e qualidade",
+      "items": [
+        {
+          "name": "r_fullscreen",
+          "description": "Modo fullscreen",
+          "type": "int",
+          "default": "1",
+          "category": "video"
+        },
+        {
+          "name": "r_customwidth",
+          "description": "Largura custom",
+          "type": "int",
+          "default": "1280",
+          "category": "video"
+        },
+        {
+          "name": "r_customheight",
+          "description": "Altura custom",
+          "type": "int",
+          "default": "960",
+          "category": "video"
+        },
+        {
+          "name": "fps_max",
+          "description": "FPS max",
+          "type": "int",
+          "default": "400",
+          "category": "video"
+        },
+        {
+          "name": "fps_max_ui",
+          "description": "FPS max no menu",
+          "type": "int",
+          "default": "200",
+          "category": "video"
+        },
+        {
+          "name": "mat_vsync",
+          "description": "VSync",
+          "type": "int",
+          "default": "0",
+          "category": "video"
+        },
+        {
+          "name": "mat_monitorgamma",
+          "description": "Brilho",
+          "type": "float",
+          "default": "1.6",
+          "category": "video"
+        },
+        {
+          "name": "r_player_visibility_mode",
+          "description": "Contraste dos jogadores",
+          "type": "int",
+          "default": "0",
+          "category": "video"
+        },
+        {
+          "name": "r_low_latency",
+          "description": "Baixa latencia",
+          "type": "int",
+          "default": "0",
+          "category": "video"
+        }
+      ]
+    },
+    {
+      "id": "mouse",
+      "label": "Mouse",
+      "description": "Sensibilidade",
+      "items": [
+        {
+          "name": "sensitivity",
+          "description": "Sensibilidade",
+          "type": "float",
+          "default": "1.2",
+          "category": "mouse"
+        },
+        {
+          "name": "zoom_sensitivity_ratio",
+          "description": "Zoom sensitivity",
+          "type": "float",
+          "default": "1.0",
+          "category": "mouse"
+        },
+        {
+          "name": "m_rawinput",
+          "description": "Raw input",
+          "type": "int",
+          "default": "1",
+          "category": "mouse"
+        },
+        {
+          "name": "m_pitch",
+          "description": "m_pitch",
+          "type": "float",
+          "default": "0.022",
+          "category": "mouse"
+        },
+        {
+          "name": "m_yaw",
+          "description": "m_yaw",
+          "type": "float",
+          "default": "0.022",
+          "category": "mouse"
+        },
+        {
+          "name": "sensitivity_y_scale",
+          "description": "Sensitivity Y scale",
+          "type": "float",
+          "default": "1",
+          "category": "mouse"
+        },
+        {
+          "name": "cl_debounce_zoom",
+          "description": "Debounce zoom",
+          "type": "bool",
+          "default": "1",
+          "category": "mouse"
+        },
+        {
+          "name": "cl_sniper_auto_rezoom",
+          "description": "Auto rezoom",
+          "type": "bool",
+          "default": "1",
+          "category": "mouse"
+        },
+        {
+          "name": "input_button_code_is_scan_code_scd",
+          "description": "Usar scancode",
+          "type": "bool",
+          "default": "1",
+          "category": "mouse"
+        },
+        {
+          "name": "joy_movement_stick",
+          "description": "Joystick movement stick",
+          "type": "bool",
+          "default": "0",
+          "category": "mouse"
+        },
+        {
+          "name": "joy_forward_sensitivity",
+          "description": "Joystick forward sensitivity",
+          "type": "float",
+          "default": "1",
+          "category": "mouse"
+        },
+        {
+          "name": "joy_side_sensitivity",
+          "description": "Joystick side sensitivity",
+          "type": "float",
+          "default": "1",
+          "category": "mouse"
+        },
+        {
+          "name": "joy_pitch_sensitivity",
+          "description": "Joystick pitch sensitivity",
+          "type": "float",
+          "default": "3",
+          "category": "mouse"
+        },
+        {
+          "name": "joy_yaw_sensitivity",
+          "description": "Joystick yaw sensitivity",
+          "type": "float",
+          "default": "3",
+          "category": "mouse"
+        },
+        {
+          "name": "joy_yawsensitivity",
+          "description": "Joystick yawsensitivity",
+          "type": "float",
+          "default": "-1",
+          "category": "mouse"
+        },
+        {
+          "name": "joy_pitchsensitivity",
+          "description": "Joystick pitchsensitivity",
+          "type": "float",
+          "default": "1",
+          "category": "mouse"
+        },
+        {
+          "name": "joy_response_move",
+          "description": "Joystick response move",
+          "type": "int",
+          "default": "9",
+          "category": "mouse"
+        },
+        {
+          "name": "joy_response_look",
+          "description": "Joystick response look",
+          "type": "int",
+          "default": "0",
+          "category": "mouse"
+        },
+        {
+          "name": "joy_circle_correct_mode",
+          "description": "Joystick circle correct mode",
+          "type": "int",
+          "default": "1",
+          "category": "mouse"
+        },
+        {
+          "name": "joy_circle_correct_mode_vehicle",
+          "description": "Joystick circle correct mode vehicle",
+          "type": "int",
+          "default": "2",
+          "category": "mouse"
+        },
+        {
+          "name": "joy_axisx_deadzone",
+          "description": "Joystick axis X deadzone",
+          "type": "float",
+          "default": "0.15",
+          "category": "mouse"
+        },
+        {
+          "name": "joy_axisy_deadzone",
+          "description": "Joystick axis Y deadzone",
+          "type": "float",
+          "default": "0.15",
+          "category": "mouse"
+        },
+        {
+          "name": "joy_axisz_deadzone",
+          "description": "Joystick axis Z deadzone",
+          "type": "float",
+          "default": "0.15",
+          "category": "mouse"
+        },
+        {
+          "name": "joy_axisu_deadzone",
+          "description": "Joystick axis U deadzone",
+          "type": "float",
+          "default": "0.15",
+          "category": "mouse"
+        },
+        {
+          "name": "joy_axisv_deadzone",
+          "description": "Joystick axis V deadzone",
+          "type": "float",
+          "default": "0.15",
+          "category": "mouse"
+        },
+        {
+          "name": "joy_axisr_deadzone",
+          "description": "Joystick axis R deadzone",
+          "type": "float",
+          "default": "0.15",
+          "category": "mouse"
+        },
+        {
+          "name": "joy_axisx_relative",
+          "description": "Joystick axis X relative",
+          "type": "bool",
+          "default": "0",
+          "category": "mouse"
+        },
+        {
+          "name": "joy_axisy_relative",
+          "description": "Joystick axis Y relative",
+          "type": "bool",
+          "default": "0",
+          "category": "mouse"
+        },
+        {
+          "name": "joy_axisz_relative",
+          "description": "Joystick axis Z relative",
+          "type": "bool",
+          "default": "0",
+          "category": "mouse"
+        },
+        {
+          "name": "joy_axisu_relative",
+          "description": "Joystick axis U relative",
+          "type": "bool",
+          "default": "0",
+          "category": "mouse"
+        },
+        {
+          "name": "joy_axisv_relative",
+          "description": "Joystick axis V relative",
+          "type": "bool",
+          "default": "0",
+          "category": "mouse"
+        },
+        {
+          "name": "joy_axisr_relative",
+          "description": "Joystick axis R relative",
+          "type": "bool",
+          "default": "0",
+          "category": "mouse"
+        }
+      ]
+    },
+    {
+      "id": "crosshair",
+      "label": "Crosshair",
+      "description": "Mira",
+      "items": [
+        {
+          "name": "cl_crosshairsize",
+          "description": "Tamanho",
+          "type": "float",
+          "default": "3",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_crosshairgap",
+          "description": "Gap",
+          "type": "float",
+          "default": "-2",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_crosshairthickness",
+          "description": "Thickness",
+          "type": "float",
+          "default": "1",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_crosshairalpha",
+          "description": "Alpha",
+          "type": "int",
+          "default": "255",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_crosshaircolor",
+          "description": "Cor hex",
+          "type": "string",
+          "default": "#00ff00",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_crosshaircolor_r",
+          "description": "Cor R",
+          "type": "int",
+          "default": "255",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_crosshaircolor_g",
+          "description": "Cor G",
+          "type": "int",
+          "default": "0",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_crosshaircolor_b",
+          "description": "Cor B",
+          "type": "int",
+          "default": "255",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_crosshairstyle",
+          "description": "Estilo",
+          "type": "int",
+          "default": "4",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_crosshairdot",
+          "description": "Dot",
+          "type": "bool",
+          "default": "0",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_crosshair_t",
+          "description": "T crosshair",
+          "type": "bool",
+          "default": "0",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_crosshairusealpha",
+          "description": "Usar alpha",
+          "type": "bool",
+          "default": "1",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_crosshair_drawoutline",
+          "description": "Outline",
+          "type": "bool",
+          "default": "1",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_crosshair_outlinethickness",
+          "description": "Outline thickness",
+          "type": "float",
+          "default": "0",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_crosshairgap_useweaponvalue",
+          "description": "Gap usa arma",
+          "type": "bool",
+          "default": "0",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_fixedcrosshairgap",
+          "description": "Fixed gap",
+          "type": "float",
+          "default": "3",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_crosshair_recoil",
+          "description": "Recoil crosshair",
+          "type": "bool",
+          "default": "0",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_crosshair_sniper_width",
+          "description": "Sniper width",
+          "type": "int",
+          "default": "1",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_crosshair_dynamic_splitdist",
+          "description": "Dynamic split dist",
+          "type": "float",
+          "default": "3",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_crosshair_dynamic_maxdist_splitratio",
+          "description": "Dynamic maxdist ratio",
+          "type": "float",
+          "default": "0",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_crosshair_dynamic_splitalpha_innermod",
+          "description": "Dynamic alpha inner",
+          "type": "float",
+          "default": "0",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_crosshair_dynamic_splitalpha_outermod",
+          "description": "Dynamic alpha outer",
+          "type": "float",
+          "default": "1",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_ironsight_usecrosshaircolor",
+          "description": "Ironsight usa cor da mira",
+          "type": "bool",
+          "default": "0",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_ironsight_dot_scale",
+          "description": "Ironsight dot scale",
+          "type": "float",
+          "default": "1",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_grenadecrosshair_keepusercrosshair",
+          "description": "Manter crosshair usuario",
+          "type": "bool",
+          "default": "1",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_grenadecrosshair_flash",
+          "description": "Crosshair flash",
+          "type": "bool",
+          "default": "1",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_grenadecrosshair_smoke",
+          "description": "Crosshair smoke",
+          "type": "bool",
+          "default": "1",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_grenadecrosshair_fire",
+          "description": "Crosshair fire",
+          "type": "bool",
+          "default": "1",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_grenadecrosshair_explosive",
+          "description": "Crosshair explosivo",
+          "type": "bool",
+          "default": "1",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_grenadecrosshair_decoy",
+          "description": "Crosshair decoy",
+          "type": "bool",
+          "default": "1",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_grenadecrosshairdelay_flash",
+          "description": "Delay flash",
+          "type": "float",
+          "default": "2",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_grenadecrosshairdelay_smoke",
+          "description": "Delay smoke",
+          "type": "float",
+          "default": "2",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_grenadecrosshairdelay_fire",
+          "description": "Delay fire",
+          "type": "float",
+          "default": "2",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_grenadecrosshairdelay_explosive",
+          "description": "Delay explosivo",
+          "type": "float",
+          "default": "2",
+          "category": "crosshair"
+        },
+        {
+          "name": "cl_grenadecrosshairdelay_decoy",
+          "description": "Delay decoy",
+          "type": "float",
+          "default": "2",
+          "category": "crosshair"
+        },
+        {
+          "name": "crosshair",
+          "description": "Crosshair enable",
+          "type": "bool",
+          "default": "1",
+          "category": "crosshair"
+        }
+      ]
+    },
+    {
+      "id": "viewmodel",
+      "label": "Viewmodel",
+      "description": "Posicao da arma",
+      "items": [
+        {
+          "name": "viewmodel_fov",
+          "description": "FOV",
+          "type": "int",
+          "default": "68",
+          "category": "viewmodel"
+        },
+        {
+          "name": "viewmodel_offset_x",
+          "description": "Offset X",
+          "type": "float",
+          "default": "2.5",
+          "category": "viewmodel"
+        },
+        {
+          "name": "viewmodel_offset_y",
+          "description": "Offset Y",
+          "type": "float",
+          "default": "0",
+          "category": "viewmodel"
+        },
+        {
+          "name": "viewmodel_offset_z",
+          "description": "Offset Z",
+          "type": "float",
+          "default": "-1.5",
+          "category": "viewmodel"
+        },
+        {
+          "name": "cl_prefer_lefthanded",
+          "description": "Mao esquerda",
+          "type": "bool",
+          "default": "0",
+          "category": "viewmodel"
+        }
+      ]
+    },
+    {
+      "id": "game",
+      "label": "Jogo",
+      "description": "Compra e opcoes gerais",
+      "items": [
+        {
+          "name": "name",
+          "description": "Nome",
+          "type": "string",
+          "default": "",
+          "category": "game"
+        },
+        {
+          "name": "con_enable",
+          "description": "Console",
+          "type": "bool",
+          "default": "1",
+          "category": "game"
+        },
+        {
+          "name": "cl_use_opens_buy_menu",
+          "description": "USE abre compra",
+          "type": "bool",
+          "default": "0",
+          "category": "game"
+        },
+        {
+          "name": "cl_buywheel_nonumberpurchasing",
+          "description": "Buywheel sem numeros",
+          "type": "bool",
+          "default": "0",
+          "category": "game"
+        },
+        {
+          "name": "cl_buywheel_donate_key",
+          "description": "Donate key",
+          "type": "int",
+          "default": "0",
+          "category": "game"
+        },
+        {
+          "name": "cl_buymenu_ct_nextround_low",
+          "description": "CT next round low",
+          "type": "int",
+          "default": "1400",
+          "category": "game"
+        },
+        {
+          "name": "cl_buymenu_ct_nextround_high",
+          "description": "CT next round high",
+          "type": "int",
+          "default": "5000",
+          "category": "game"
+        },
+        {
+          "name": "cl_buymenu_t_nextround_low",
+          "description": "T next round low",
+          "type": "int",
+          "default": "1400",
+          "category": "game"
+        },
+        {
+          "name": "cl_buymenu_t_nextround_high",
+          "description": "T next round high",
+          "type": "int",
+          "default": "5000",
+          "category": "game"
+        },
+        {
+          "name": "player_nevershow_communityservermessage",
+          "description": "Nao mostrar msg comunidade",
+          "type": "bool",
+          "default": "0",
+          "category": "game"
+        },
+        {
+          "name": "player_teamplayedlast",
+          "description": "Ultimo time",
+          "type": "int",
+          "default": "0",
+          "category": "game"
+        },
+        {
+          "name": "option_duck_method",
+          "description": "Duck method",
+          "type": "bool",
+          "default": "0",
+          "category": "game"
+        },
+        {
+          "name": "option_speed_method",
+          "description": "Speed method",
+          "type": "bool",
+          "default": "0",
+          "category": "game"
+        },
+        {
+          "name": "skill",
+          "description": "Skill",
+          "type": "int",
+          "default": "1",
+          "category": "game"
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "label": "Audio",
+      "description": "Som",
+      "items": [
+        {
+          "name": "volume",
+          "description": "Volume",
+          "type": "float",
+          "default": "0.6",
+          "category": "audio"
+        },
+        {
+          "name": "voice_scale",
+          "description": "VOIP",
+          "type": "float",
+          "default": "0.5",
+          "category": "audio"
+        },
+        {
+          "name": "snd_mixahead",
+          "description": "Audio mixahead",
+          "type": "float",
+          "default": "0.025",
+          "category": "audio"
+        },
+        {
+          "name": "snd_headphone_eq",
+          "description": "Headphone EQ",
+          "type": "int",
+          "default": "1",
+          "category": "audio"
+        },
+        {
+          "name": "voice_vox",
+          "description": "Voice activation",
+          "type": "bool",
+          "default": "0",
+          "category": "audio"
+        }
+      ]
+    },
+    {
+      "id": "advanced",
+      "label": "Avancado",
+      "description": "Cvars extras",
+      "items": [
+        {
+          "name": "cl_showfps",
+          "description": "Mostrar FPS",
+          "type": "int",
+          "default": "0",
+          "category": "advanced"
+        },
+        {
+          "name": "cl_showpos",
+          "description": "Mostrar posicao",
+          "type": "int",
+          "default": "0",
+          "category": "advanced"
+        },
+        {
+          "name": "net_graph",
+          "description": "Net graph",
+          "type": "int",
+          "default": "0",
+          "category": "advanced"
+        }
+      ]
+    }
+  ]
+}
