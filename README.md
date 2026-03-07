@@ -9,6 +9,10 @@
   </p>
 
   <p>
+    <a href="README.md">Português</a> · <a href="README.en.md">English</a>
+  </p>
+
+  <p>
     <img src="https://img.shields.io/badge/Tauri-2.x-24C8DB?logo=tauri&logoColor=white" />
     <img src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=111" />
     <img src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white" />
