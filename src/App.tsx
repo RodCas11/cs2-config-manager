@@ -19,6 +19,7 @@ import { guessCs2CfgPath, guessCs2UserCfgPath } from "./lib/cs2Path";
 import { validateValue } from "./lib/validators";
 import { readUserCfg, extractBinds, extractConvars, writeUserCfg, UserCfgData } from "./lib/userCfg";
 import { VideoCfg, mergeVideoCfg } from "./lib/videoCfg";
+import { I18nContext, createTranslator, Lang } from "./lib/i18n";
 import Sidebar from "./components/Sidebar";
 import SectionHeader from "./components/SectionHeader";
 import BindsSection from "./sections/Binds";
@@ -38,23 +39,30 @@ import { open, save } from "@tauri-apps/plugin-dialog";
 import { readTextFile, writeTextFile, exists } from "@tauri-apps/plugin-fs";
 import { join } from "@tauri-apps/api/path";
 
-const SECTIONS = [
-  { id: "binds", label: "Binds" },
-  { id: "hud", label: "HUD" },
-  { id: "video", label: "Video" },
-  { id: "mouse", label: "Mouse" },
-  { id: "crosshair", label: "Crosshair" },
-  { id: "viewmodel", label: "Viewmodel" },
-  { id: "game", label: "Jogo" },
-  { id: "audio", label: "Audio" },
-  { id: "advanced", label: "Avancado" },
-  { id: "presets", label: "Presets" },
-  { id: "profiles", label: "Perfis" },
-  { id: "settings", label: "Config" }
-];
+const SECTION_IDS = [
+  "binds",
+  "hud",
+  "video",
+  "mouse",
+  "crosshair",
+  "viewmodel",
+  "game",
+  "audio",
+  "advanced",
+  "presets",
+  "profiles",
+  "settings"
+] as const;
+
+type SectionId = typeof SECTION_IDS[number];
+
+type Section = {
+  id: SectionId;
+  label: string;
+};
 
 export default function App() {
-  const [activeSection, setActiveSection] = useState("binds");
+  const [activeSection, setActiveSection] = useState<SectionId>("binds");
   const [cvarsBase, setCvarsBase] = useState<CvarsBase | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [profiles, setProfiles] = useState<Profile[]>([]);
@@ -63,30 +71,37 @@ export default function App() {
   const [userCfgPath, setUserCfgPath] = useState<string | null>(null);
   const [userCfgMeta, setUserCfgMeta] = useState<UserCfgData | null>(null);
   const [videoCfg, setVideoCfg] = useState<VideoCfg | null>(null);
+  const [lang, setLang] = useState<Lang>("pt");
 
-  const normalizePath = (input: string) => input.replace(/\//g, "\\").toLowerCase();
-  const isGameCfgPath = (input: string | null) => {
-    if (!input) return false;
-    const p = normalizePath(input);
-    return p.includes("\\steamapps\\common\\counter-strike global offensive\\game\\csgo\\cfg");
-  };
-  const isUserCfgPath = (input: string | null) => {
-    if (!input) return false;
-    const p = normalizePath(input);
-    return p.includes("\\userdata\\") && p.includes("\\730\\local\\cfg");
-  };
+  const t = useMemo(() => createTranslator(lang), [lang]);
+
+  const sections: Section[] = useMemo(() => ([
+    { id: "binds", label: t("sections.binds") },
+    { id: "hud", label: t("sections.hud") },
+    { id: "video", label: t("sections.video") },
+    { id: "mouse", label: t("sections.mouse") },
+    { id: "crosshair", label: t("sections.crosshair") },
+    { id: "viewmodel", label: t("sections.viewmodel") },
+    { id: "game", label: t("sections.game") },
+    { id: "audio", label: t("sections.audio") },
+    { id: "advanced", label: t("sections.advanced") },
+    { id: "presets", label: t("sections.presets") },
+    { id: "profiles", label: t("sections.profiles") },
+    { id: "settings", label: t("sections.settings") }
+  ]), [t]);
 
   useEffect(() => {
     loadCvarsBase()
       .then(setCvarsBase)
-      .catch(() => setStatus("Falha ao carregar base de cvars."));
-  }, []);
+      .catch(() => setStatus(t("status.loadCvarsFail")));
+  }, [t]);
 
   useEffect(() => {
     const init = async () => {
       const settings = await loadSettings();
       if (settings?.cfgPath) setCfgPath(settings.cfgPath);
       if (settings?.userCfgPath) setUserCfgPath(settings.userCfgPath);
+      if (settings?.language) setLang(settings.language);
 
       const storedProfiles = await listProfiles();
       if (storedProfiles.length === 0) {
@@ -101,8 +116,8 @@ export default function App() {
       setProfile(storedProfiles[0]);
     };
 
-    init().catch(() => setStatus("Falha ao iniciar armazenamento local."));
-  }, []);
+    init().catch(() => setStatus(t("status.initFail")));
+  }, [t]);
 
   const autoexecPreview = useMemo(() => {
     if (!profile) return "";
@@ -145,26 +160,26 @@ export default function App() {
     await saveProfile(profile);
     const updated = await listProfiles();
     setProfiles(updated);
-    setStatus("Perfil salvo com sucesso.");
+    setStatus(t("status.profileSaved"));
   };
 
   const saveAsProfile = async () => {
     if (!profile) return;
-    const name = prompt("Nome do novo perfil:");
+    const name = prompt(t("dialog.newProfile"));
     if (!name) return;
     const next = { ...profile, id: crypto.randomUUID(), name };
     await saveProfile(next);
     const updated = await listProfiles();
     setProfiles(updated);
     setProfile(next);
-    setStatus("Perfil salvo como novo.");
+    setStatus(t("status.profileSavedAs"));
   };
 
   const resetProfile = () => {
     if (!profile) return;
     const reset = createEmptyProfile(profile.name);
     setProfile({ ...reset, id: profile.id, name: profile.name });
-    setStatus("Perfil restaurado para o padrao.");
+    setStatus(t("status.profileReset"));
   };
 
   const removeProfile = async (id: string) => {
@@ -181,7 +196,7 @@ export default function App() {
 
   const importProfile = async () => {
     const selection = await open({
-      title: "Importar perfil",
+      title: t("dialog.importProfile"),
       filters: [{ name: "JSON", extensions: ["json"] }]
     });
     if (!selection || Array.isArray(selection)) return;
@@ -197,66 +212,78 @@ export default function App() {
   const exportProfile = async () => {
     if (!profile) return;
     const target = await save({
-      title: "Exportar perfil",
+      title: t("dialog.exportProfile"),
       defaultPath: `${profile.name}.json`,
       filters: [{ name: "JSON", extensions: ["json"] }]
     });
     if (!target) return;
     await writeTextFile(target, JSON.stringify(profile, null, 2));
-    setStatus("Perfil exportado.");
+    setStatus(t("status.profileExported"));
+  };
+
+  const normalizePath = (input: string) => input.replace(/\//g, "\\").toLowerCase();
+  const isGameCfgPath = (input: string | null) => {
+    if (!input) return false;
+    const p = normalizePath(input);
+    return p.includes("\\steamapps\\common\\counter-strike global offensive\\game\\csgo\\cfg");
+  };
+  const isUserCfgPath = (input: string | null) => {
+    if (!input) return false;
+    const p = normalizePath(input);
+    return p.includes("\\userdata\\") && p.includes("\\730\\local\\cfg");
   };
 
   const detectCfgPath = async () => {
     const guess = await guessCs2CfgPath();
     if (guess && isGameCfgPath(guess)) {
       setCfgPath(guess);
-      await saveSettings({ cfgPath: guess, userCfgPath });
-      setStatus("Pasta cfg localizada automaticamente.");
+      await saveSettings({ cfgPath: guess, userCfgPath, language: lang });
+      setStatus(t("status.cfgDetected"));
       return;
     }
-    setStatus("Nao foi possivel localizar cfg automaticamente. Selecione manualmente.");
+    setStatus(t("status.cfgInvalid"));
   };
 
   const chooseCfgPath = async () => {
-    const selected = await open({ directory: true, title: "Selecione a pasta cfg" });
+    const selected = await open({ directory: true, title: t("settings.selectCfg") });
     if (!selected || Array.isArray(selected)) return;
     if (!isGameCfgPath(selected)) {
-      setStatus("Pasta cfg invalida. Selecione ...\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\cfg");
+      setStatus(t("status.cfgInvalid"));
       return;
     }
     setCfgPath(selected);
-    await saveSettings({ cfgPath: selected, userCfgPath });
-    setStatus("Pasta cfg salva.");
+    await saveSettings({ cfgPath: selected, userCfgPath, language: lang });
+    setStatus(t("status.cfgSaved"));
   };
 
   const detectUserCfgPath = async () => {
     const guess = await guessCs2UserCfgPath();
     if (guess && isUserCfgPath(guess)) {
       setUserCfgPath(guess);
-      await saveSettings({ cfgPath, userCfgPath: guess });
-      setStatus("Pasta userdata localizada automaticamente.");
+      await saveSettings({ cfgPath, userCfgPath: guess, language: lang });
+      setStatus(t("status.userDetected"));
       return;
     }
-    setStatus("Nao foi possivel localizar userdata automaticamente.");
+    setStatus(t("status.userInvalid"));
   };
 
   const chooseUserCfgPath = async () => {
-    const selected = await open({ directory: true, title: "Selecione a pasta userdata/cfg" });
+    const selected = await open({ directory: true, title: t("settings.selectUser") });
     if (!selected || Array.isArray(selected)) return;
     if (!isUserCfgPath(selected)) {
-      setStatus("Pasta userdata invalida. Selecione ...\\userdata\\<steamid>\\730\\local\\cfg");
+      setStatus(t("status.userInvalid"));
       return;
     }
     setUserCfgPath(selected);
-    await saveSettings({ cfgPath, userCfgPath: selected });
-    setStatus("Pasta userdata salva.");
+    await saveSettings({ cfgPath, userCfgPath: selected, language: lang });
+    setStatus(t("status.userSaved"));
   };
 
   const loadAutoexec = async () => {
     if (!cfgPath) return;
     const autoexecPath = await join(cfgPath, "autoexec.cfg");
     if (!(await exists(autoexecPath))) {
-      setStatus("Nenhum autoexec.cfg encontrado.");
+      setStatus(t("status.autoexecMissing"));
       return;
     }
     const content = await readTextFile(autoexecPath);
@@ -270,14 +297,14 @@ export default function App() {
         updatedAt: new Date().toISOString()
       });
     }
-    setStatus("Autoexec carregado.");
+    setStatus(t("status.autoexecLoaded"));
   };
 
   const loadConfigCfg = async () => {
     if (!cfgPath) return;
     const configPath = await join(cfgPath, "config.cfg");
     if (!(await exists(configPath))) {
-      setStatus("Nenhum config.cfg encontrado.");
+      setStatus(t("status.configMissing"));
       return;
     }
     const content = await readTextFile(configPath);
@@ -291,7 +318,7 @@ export default function App() {
         updatedAt: new Date().toISOString()
       });
     }
-    setStatus("config.cfg carregado.");
+    setStatus(t("status.configLoaded"));
   };
 
   const importUserFiles = async () => {
@@ -309,7 +336,7 @@ export default function App() {
         updatedAt: new Date().toISOString()
       });
     }
-    setStatus("Arquivos do usuario importados.");
+    setStatus(t("status.userImported"));
   };
 
   const validateBeforeSave = () => {
@@ -325,7 +352,7 @@ export default function App() {
     });
     if (issues.length > 0) {
       const proceed = confirm(
-        `Valores fora do padrao detectados:\n\n${issues.slice(0, 8).join("\n")}\n\nContinuar mesmo assim?`
+        `${t("confirm.invalidValues")}${issues.slice(0, 8).join("\n")}${t("confirm.invalidValuesTail")}`
       );
       return proceed;
     }
@@ -334,11 +361,11 @@ export default function App() {
 
   const saveAutoexec = async (): Promise<boolean> => {
     if (!cfgPath || !profile) {
-      setStatus("Defina a pasta cfg antes de gerar o autoexec.");
+      setStatus(t("status.needCfg"));
       return false;
     }
     if (!isGameCfgPath(cfgPath)) {
-      setStatus("Pasta cfg invalida. Configure a pasta do jogo antes de gerar o autoexec.");
+      setStatus(t("status.cfgInvalid2"));
       return false;
     }
     if (!validateBeforeSave()) return false;
@@ -355,23 +382,23 @@ export default function App() {
         await writeTextFile(backupPath, current);
       }
       await writeTextFile(autoexecPath, autoexecPreview);
-      setStatus(`Autoexec gerado em ${autoexecPath}.`);
+      setStatus(`${t("status.autoexecSaved")} ${autoexecPath}.`);
       return true;
     } catch (err) {
       console.error("Falha ao salvar autoexec", err);
       const msg = err instanceof Error ? err.message : String(err);
-      setStatus(`Falha ao salvar autoexec: ${msg}`);
+      setStatus(`${t("status.autoexecSaveFail")} ${msg}`);
       return false;
     }
   };
 
   const saveUserFiles = async () => {
     if (!userCfgPath || !profile) {
-      setStatus("Defina a pasta userdata antes de salvar video/binds.");
+      setStatus(t("status.needUser"));
       return;
     }
     if (!isUserCfgPath(userCfgPath)) {
-      setStatus("Pasta userdata invalida. Configure ...\\userdata\\<steamid>\\730\\local\\cfg");
+      setStatus(t("status.userInvalid2"));
       return;
     }
 
@@ -380,178 +407,199 @@ export default function App() {
       const mergedVideo = mergeVideoCfg(liveMeta.video ?? null, videoCfg);
       const result = await writeUserCfg(userCfgPath, profile.binds, profile.values, mergedVideo, liveMeta);
       setUserCfgMeta(liveMeta);
-      const details = result.videoPath ? ` Video salvo em: ${result.videoPath}` : "";
-      setStatus(`Arquivos do usuario atualizados (video/binds).${details}`);
+      const details = result.videoPath ? ` ${t("status.userSavedFilesWithPath")} ${result.videoPath}` : "";
+      setStatus(`${t("status.userSavedFiles")}${details}`);
     } catch (err) {
       console.error("Falha ao salvar userdata", err);
       const msg = err instanceof Error ? err.message : String(err);
-      setStatus(`Falha ao salvar arquivos do usuario: ${msg}`);
+      setStatus(`${t("status.userSaveFail")} ${msg}`);
     }
+  };
+
+  const setLanguage = async (next: Lang) => {
+    setLang(next);
+    await saveSettings({ cfgPath, userCfgPath, language: next });
   };
 
   if (!profile || !cvarsBase) {
     return (
       <div className="main">
-        <div className="card">Carregando base e perfis...</div>
+        <div className="card">{t("app.loading")}</div>
       </div>
     );
   }
 
   return (
-    <div className="app-shell">
-      <Sidebar
-        sections={SECTIONS}
-        active={activeSection}
-        onSelect={setActiveSection}
-      />
-      <main className="main">
-        <div className="topbar">
-          <div>
-            <h2 className="section-title">{profile.name}</h2>
-            <p className="section-sub">Atualizado em {new Date(profile.updatedAt).toLocaleString()}</p>
+    <I18nContext.Provider value={{ lang, t, setLang: setLanguage }}>
+      <div className="app-shell">
+        <Sidebar
+          sections={sections}
+          active={activeSection}
+          onSelect={setActiveSection}
+        />
+        <main className="main">
+          <div className="topbar">
+            <div>
+              <h2 className="section-title">{profile.name}</h2>
+              <p className="section-sub">{t("app.updatedAt")} {new Date(profile.updatedAt).toLocaleString()}</p>
+            </div>
+            <div className="actions">
+              <button className="btn-ghost" onClick={persistProfile}>{t("actions.saveProfile")}</button>
+              <button className="btn-ghost" onClick={saveAsProfile}>{t("actions.saveAs")}</button>
+              <button className="btn-ghost" onClick={resetProfile}>{t("actions.restore")}</button>
+              <button className="btn-ghost" onClick={exportProfile}>{t("actions.export")}</button>
+              <button className="btn-ghost" onClick={importProfile}>{t("actions.import")}</button>
+              <button className="btn-primary" onClick={saveUserFiles}>{t("actions.saveUserFiles")}</button>
+              <button
+                className={lang === "pt" ? "btn-primary" : "btn-ghost"}
+                onClick={() => setLanguage("pt")}
+                title={t("lang.pt")}
+              >
+                🇧🇷
+              </button>
+              <button
+                className={lang === "en" ? "btn-primary" : "btn-ghost"}
+                onClick={() => setLanguage("en")}
+                title={t("lang.en")}
+              >
+                🇬🇧
+              </button>
+            </div>
           </div>
-          <div className="actions">
-            <button className="btn-ghost" onClick={persistProfile}>Salvar Perfil</button>
-            <button className="btn-ghost" onClick={saveAsProfile}>Salvar Como</button>
-            <button className="btn-ghost" onClick={resetProfile}>Restaurar Padrao</button>
-            <button className="btn-ghost" onClick={exportProfile}>Exportar</button>
-            <button className="btn-ghost" onClick={importProfile}>Importar</button>
-            <button className="btn-primary" onClick={saveUserFiles}>Salvar Video/Binds</button>
-          </div>
-        </div>
 
-        {status && <div className="notice">{status}</div>}
+          {status && <div className="notice">{status}</div>}
 
-        {activeSection === "binds" && (
+          {activeSection === "binds" && (
+            <section className="card">
+              <SectionHeader title={t("sections.binds")} subtitle={t("sub.binds")} />
+              <BindsSection
+                binds={profile.binds}
+                onAdd={addBind}
+                onRemove={removeBind}
+                onChange={updateBind}
+              />
+            </section>
+          )}
+
+          {activeSection === "hud" && (
+            <section className="card">
+              <SectionHeader title={t("sections.hud")} subtitle={t("sub.hud")} />
+              <HudSection values={profile.values} onChange={updateValue} />
+            </section>
+          )}
+
+          {activeSection === "video" && (
+            <section className="card">
+              <SectionHeader title={t("sections.video")} subtitle={t("sub.video")} />
+              <VideoSection
+                videoCfg={videoCfg}
+                onChange={(key, value) => {
+                  setVideoCfg((prev) => {
+                    const next = prev ?? { root: "video.cfg", values: {} };
+                    return { ...next, values: { ...next.values, [key]: value } };
+                  });
+                }}
+              />
+            </section>
+          )}
+
+          {activeSection === "mouse" && (
+            <section className="card">
+              <SectionHeader title={t("sections.mouse")} subtitle={t("sub.mouse")} />
+              <MouseSection values={profile.values} onChange={updateValue} />
+            </section>
+          )}
+
+          {activeSection === "crosshair" && (
+            <section className="card">
+              <SectionHeader title={t("sections.crosshair")} subtitle={t("sub.crosshair")} />
+              <CrosshairSection values={profile.values} onChange={updateValue} />
+            </section>
+          )}
+
+          {activeSection === "viewmodel" && (
+            <section className="card">
+              <SectionHeader title={t("sections.viewmodel")} subtitle={t("sub.viewmodel")} />
+              <ViewmodelSection values={profile.values} onChange={updateValue} />
+            </section>
+          )}
+
+          {activeSection === "game" && (
+            <section className="card">
+              <SectionHeader title={t("sections.game")} subtitle={t("sub.game")} />
+              <GameSection values={profile.values} onChange={updateValue} />
+            </section>
+          )}
+
+          {activeSection === "audio" && (
+            <section className="card">
+              <SectionHeader title={t("sections.audio")} subtitle={t("sub.audio")} />
+              <AudioSection values={profile.values} onChange={updateValue} />
+            </section>
+          )}
+
+          {activeSection === "advanced" && (
+            <section className="card">
+              <SectionHeader title={t("sections.advanced")} subtitle={t("sub.advanced")} />
+              <AdvancedSection
+                cvarsBase={cvarsBase}
+                values={profile.values}
+                customLines={profile.customLines}
+                onChange={updateValue}
+                onCustomLinesChange={(next) =>
+                  setProfile({ ...profile, customLines: next, updatedAt: new Date().toISOString() })
+                }
+              />
+            </section>
+          )}
+
+          {activeSection === "presets" && (
+            <section className="card">
+              <SectionHeader title={t("sections.presets")} subtitle={t("sub.presets")} />
+              <PresetsSection
+                onApply={(values) =>
+                  setProfile({ ...profile, values: { ...profile.values, ...values } })
+                }
+              />
+            </section>
+          )}
+
+          {activeSection === "profiles" && (
+            <section className="card">
+              <SectionHeader title={t("sections.profiles")} subtitle={t("sub.profiles")} />
+              <ProfilesSection
+                profiles={profiles}
+                currentId={profile.id}
+                onSelect={selectProfile}
+                onDelete={removeProfile}
+              />
+            </section>
+          )}
+
+          {activeSection === "settings" && (
+            <section className="card">
+              <SectionHeader title={t("sections.settings")} subtitle={t("sub.settings")} />
+              <SettingsSection
+                cfgPath={cfgPath}
+                userCfgPath={userCfgPath}
+                onDetect={detectCfgPath}
+                onChoose={chooseCfgPath}
+                onDetectUserCfg={detectUserCfgPath}
+                onChooseUserCfg={chooseUserCfgPath}
+                onLoadAutoexec={loadAutoexec}
+                onLoadConfig={loadConfigCfg}
+                onImportUser={importUserFiles}
+                onGenerateAutoexec={saveAutoexec}
+              />
+            </section>
+          )}
+
           <section className="card">
-            <SectionHeader title="Binds" subtitle="Configure suas teclas rapidamente." />
-            <BindsSection
-              binds={profile.binds}
-              onAdd={addBind}
-              onRemove={removeBind}
-              onChange={updateBind}
-            />
+            <SectionHeader title={t("autoexec.title")} subtitle={t("sub.autoexec")} />
+            <AutoexecPreview content={autoexecPreview} />
           </section>
-        )}
-
-        {activeSection === "hud" && (
-          <section className="card">
-            <SectionHeader title="HUD" subtitle="Radar, escala e elementos visuais." />
-            <HudSection values={profile.values} onChange={updateValue} />
-          </section>
-        )}
-
-        {activeSection === "video" && (
-          <section className="card">
-            <SectionHeader title="Video" subtitle="Baseado no arquivo real do usuario." />
-            <VideoSection
-              videoCfg={videoCfg}
-              onChange={(key, value) => {
-                setVideoCfg((prev) => {
-                  const next = prev ?? { root: "video.cfg", values: {} };
-                  return { ...next, values: { ...next.values, [key]: value } };
-                });
-              }}
-            />
-          </section>
-        )}
-
-        {activeSection === "mouse" && (
-          <section className="card">
-            <SectionHeader title="Mouse" subtitle="Sensibilidade e raw input." />
-            <MouseSection values={profile.values} onChange={updateValue} />
-          </section>
-        )}
-
-        {activeSection === "crosshair" && (
-          <section className="card">
-            <SectionHeader title="Crosshair" subtitle="Ajuste preciso e preview." />
-            <CrosshairSection values={profile.values} onChange={updateValue} />
-          </section>
-        )}
-
-        {activeSection === "viewmodel" && (
-          <section className="card">
-            <SectionHeader title="Viewmodel" subtitle="Posicao e FOV da arma." />
-            <ViewmodelSection values={profile.values} onChange={updateValue} />
-          </section>
-        )}
-
-        {activeSection === "game" && (
-          <section className="card">
-            <SectionHeader title="Jogo" subtitle="Compra e opcoes gerais." />
-            <GameSection values={profile.values} onChange={updateValue} />
-          </section>
-        )}
-
-        {activeSection === "audio" && (
-          <section className="card">
-            <SectionHeader title="Audio" subtitle="Volume e comunicacao." />
-            <AudioSection values={profile.values} onChange={updateValue} />
-          </section>
-        )}
-
-        {activeSection === "advanced" && (
-          <section className="card">
-            <SectionHeader title="Avancado" subtitle="Cvars completas e comandos extras." />
-            <AdvancedSection
-              cvarsBase={cvarsBase}
-              values={profile.values}
-              customLines={profile.customLines}
-              onChange={updateValue}
-              onCustomLinesChange={(next) =>
-                setProfile({ ...profile, customLines: next, updatedAt: new Date().toISOString() })
-              }
-            />
-          </section>
-        )}
-
-        {activeSection === "presets" && (
-          <section className="card">
-            <SectionHeader title="Presets" subtitle="Perfis prontos para carregar." />
-            <PresetsSection
-              onApply={(values) =>
-                setProfile({ ...profile, values: { ...profile.values, ...values } })
-              }
-            />
-          </section>
-        )}
-
-        {activeSection === "profiles" && (
-          <section className="card">
-            <SectionHeader title="Perfis" subtitle="Gerencie varios perfis locais." />
-            <ProfilesSection
-              profiles={profiles}
-              currentId={profile.id}
-              onSelect={selectProfile}
-              onDelete={removeProfile}
-            />
-          </section>
-        )}
-
-        {activeSection === "settings" && (
-          <section className="card">
-            <SectionHeader title="Config" subtitle="Pastas reais do CS2 e importacao." />
-            <SettingsSection
-              cfgPath={cfgPath}
-              userCfgPath={userCfgPath}
-              onDetect={detectCfgPath}
-              onChoose={chooseCfgPath}
-              onDetectUserCfg={detectUserCfgPath}
-              onChooseUserCfg={chooseUserCfgPath}
-              onLoadAutoexec={loadAutoexec}
-              onLoadConfig={loadConfigCfg}
-              onImportUser={importUserFiles}
-              onGenerateAutoexec={saveAutoexec}
-            />
-          </section>
-        )}
-
-        <section className="card">
-          <SectionHeader title="Autoexec Preview" subtitle="Veja o arquivo final antes de salvar." />
-          <AutoexecPreview content={autoexecPreview} />
-        </section>
-      </main>
-    </div>
+        </main>
+      </div>
+    </I18nContext.Provider>
   );
 }

@@ -1,6 +1,7 @@
 ﻿import { appDataDir, join } from "@tauri-apps/api/path";
 import { readTextFile, writeTextFile, mkdir, readDir, remove } from "@tauri-apps/plugin-fs";
 import { Profile, createEmptyProfile } from "./profile";
+import type { Lang } from "./i18n";
 
 const SETTINGS_FILE = "settings.json";
 const PROFILES_DIR = "profiles";
@@ -8,6 +9,7 @@ const PROFILES_DIR = "profiles";
 type Settings = {
   cfgPath?: string | null;
   userCfgPath?: string | null;
+  language?: Lang;
 };
 
 function isTauri() {

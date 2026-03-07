@@ -1,4 +1,6 @@
-﻿export default function Sidebar({
+﻿import { useI18n } from "../lib/i18n";
+
+export default function Sidebar({
   sections,
   active,
   onSelect
@@ -7,24 +9,24 @@
   active: string;
   onSelect: (id: string) => void;
 }) {
+  const { t, lang } = useI18n();
   return (
     <aside className="sidebar">
-      <div>
-        <h1>CS2 Config Manager</h1>
-        <div className="badge">autoexec local</div>
+      <div className="sidebar-header">
+        <h1>{t("app.title")}</h1>
+        <span className="pill">{lang === "pt" ? "autoexec local" : "local autoexec"}</span>
       </div>
-      <nav className="nav-list">
+      <nav className="nav">
         {sections.map((section) => (
           <button
             key={section.id}
-            className={`nav-item ${active === section.id ? "active" : ""}`}
+            className={active === section.id ? "nav-btn active" : "nav-btn"}
             onClick={() => onSelect(section.id)}
           >
             {section.label}
           </button>
         ))}
       </nav>
-      <div className="nav-footer">100% local. Sem login, sem backend.</div>
     </aside>
   );
 }

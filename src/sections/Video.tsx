@@ -1,77 +1,78 @@
 ﻿import { useMemo } from "react";
 import FormRow from "../components/FormRow";
 import { VideoCfg } from "../lib/videoCfg";
+import { useI18n } from "../lib/i18n";
 
 const ASPECT_OPTIONS = [
-  { value: "0", label: "4:3" },
-  { value: "1", label: "16:9" },
-  { value: "2", label: "16:10" },
-  { value: "3", label: "21:9" }
+  { value: "0", pt: "4:3", en: "4:3" },
+  { value: "1", pt: "16:9", en: "16:9" },
+  { value: "2", pt: "16:10", en: "16:10" },
+  { value: "3", pt: "21:9", en: "21:9" }
 ];
 
 const REFRESH_OPTIONS = [
-  { value: "0", label: "Auto" },
-  { value: "60", label: "60 Hz" },
-  { value: "120", label: "120 Hz" },
-  { value: "144", label: "144 Hz" },
-  { value: "165", label: "165 Hz" },
-  { value: "240", label: "240 Hz" }
+  { value: "0", pt: "Auto", en: "Auto" },
+  { value: "60", pt: "60 Hz", en: "60 Hz" },
+  { value: "120", pt: "120 Hz", en: "120 Hz" },
+  { value: "144", pt: "144 Hz", en: "144 Hz" },
+  { value: "165", pt: "165 Hz", en: "165 Hz" },
+  { value: "240", pt: "240 Hz", en: "240 Hz" }
 ];
 
 const QUALITY = [
-  { value: "0", label: "Baixo" },
-  { value: "1", label: "Medio" },
-  { value: "2", label: "Alto" },
-  { value: "3", label: "Muito alto" }
+  { value: "0", pt: "Baixo", en: "Low" },
+  { value: "1", pt: "Medio", en: "Medium" },
+  { value: "2", pt: "Alto", en: "High" },
+  { value: "3", pt: "Muito alto", en: "Very high" }
 ];
 
 const SHADOWS = [
-  { value: "0", label: "Muito baixo" },
-  { value: "1", label: "Baixo" },
-  { value: "2", label: "Alto" },
-  { value: "3", label: "Muito alto" }
+  { value: "0", pt: "Muito baixo", en: "Very low" },
+  { value: "1", pt: "Baixo", en: "Low" },
+  { value: "2", pt: "Alto", en: "High" },
+  { value: "3", pt: "Muito alto", en: "Very high" }
 ];
 
 const MSAA = [
-  { value: "0", label: "Nenhum" },
-  { value: "2", label: "MSAA 2x" },
-  { value: "4", label: "MSAA 4x" },
-  { value: "8", label: "MSAA 8x" }
+  { value: "0", pt: "Nenhum", en: "None" },
+  { value: "2", pt: "MSAA 2x", en: "MSAA 2x" },
+  { value: "4", pt: "MSAA 4x", en: "MSAA 4x" },
+  { value: "8", pt: "MSAA 8x", en: "MSAA 8x" }
 ];
 
 const TEXTURE_FILTER = [
-  { value: "0", label: "Bilinear" },
-  { value: "1", label: "Trilinear" },
-  { value: "2", label: "Anisotropico 2x" },
-  { value: "3", label: "Anisotropico 4x" },
-  { value: "4", label: "Anisotropico 8x" },
-  { value: "5", label: "Anisotropico 16x" }
+  { value: "0", pt: "Bilinear", en: "Bilinear" },
+  { value: "1", pt: "Trilinear", en: "Trilinear" },
+  { value: "2", pt: "Anisotropico 2x", en: "Anisotropic 2x" },
+  { value: "3", pt: "Anisotropico 4x", en: "Anisotropic 4x" },
+  { value: "4", pt: "Anisotropico 8x", en: "Anisotropic 8x" },
+  { value: "5", pt: "Anisotropico 16x", en: "Anisotropic 16x" }
 ];
 
 const FSR = [
-  { value: "0", label: "Desativado" },
-  { value: "1", label: "Qualidade" },
-  { value: "2", label: "Balanceado" },
-  { value: "3", label: "Desempenho" }
+  { value: "0", pt: "Desativado", en: "Off" },
+  { value: "1", pt: "Qualidade", en: "Quality" },
+  { value: "2", pt: "Balanceado", en: "Balanced" },
+  { value: "3", pt: "Desempenho", en: "Performance" }
 ];
 
 const HDR = [
-  { value: "0", label: "Desativado" },
-  { value: "1", label: "Qualidade" },
-  { value: "2", label: "Balanceado" },
-  { value: "3", label: "Desempenho" }
+  { value: "0", pt: "Desativado", en: "Off" },
+  { value: "1", pt: "Qualidade", en: "Quality" },
+  { value: "2", pt: "Balanceado", en: "Balanced" },
+  { value: "3", pt: "Desempenho", en: "Performance" }
 ];
 
 const AO = [
-  { value: "0", label: "Desativado" },
-  { value: "1", label: "Baixo" },
-  { value: "2", label: "Alto" }
+  { value: "0", pt: "Desativado", en: "Off" },
+  { value: "1", pt: "Baixo", en: "Low" },
+  { value: "2", pt: "Alto", en: "High" }
 ];
 
 const DISPLAY_MODE = [
-  { value: "fullscreen", label: "Fullscreen" },
-  { value: "borderless", label: "Sem borda" },
-  { value: "windowed", label: "Janela" }
+  { value: "fullscreen", pt: "Fullscreen", en: "Fullscreen" },
+  { value: "borderless", pt: "Sem borda", en: "Borderless" },
+  { value: "windowed", pt: "Janela", en: "Windowed" }
 ];
 
 export default function VideoSection({
@@ -81,6 +82,7 @@ export default function VideoSection({
   videoCfg: VideoCfg | null;
   onChange: (key: string, value: string) => void;
 }) {
+  const { lang } = useI18n();
   const values = videoCfg?.values ?? {};
 
   const resolutionOptions = useMemo(() => {
@@ -105,7 +107,7 @@ export default function VideoSection({
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
       <div className="grid-2">
-        <FormRow label="Resolucao">
+        <FormRow label={lang === "pt" ? "Resolucao" : "Resolution"}>
           <select
             value={resolutionOptions.current}
             onChange={(e) => {
@@ -120,18 +122,18 @@ export default function VideoSection({
           </select>
         </FormRow>
 
-        <FormRow label="Aspect ratio">
+        <FormRow label={lang === "pt" ? "Aspect ratio" : "Aspect ratio"}>
           <select
             value={values["setting.aspectratiomode"] ?? "1"}
             onChange={(e) => onChange("setting.aspectratiomode", e.target.value)}
           >
             {ASPECT_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value}>{opt.label}</option>
+              <option key={opt.value} value={opt.value}>{lang === "pt" ? opt.pt : opt.en}</option>
             ))}
           </select>
         </FormRow>
 
-        <FormRow label="Modo de exibicao">
+        <FormRow label={lang === "pt" ? "Modo de exibicao" : "Display mode"}>
           <select
             value={displayMode}
             onChange={(e) => {
@@ -149,12 +151,12 @@ export default function VideoSection({
             }}
           >
             {DISPLAY_MODE.map((opt) => (
-              <option key={opt.value} value={opt.value}>{opt.label}</option>
+              <option key={opt.value} value={opt.value}>{lang === "pt" ? opt.pt : opt.en}</option>
             ))}
           </select>
         </FormRow>
 
-        <FormRow label="Refresh rate">
+        <FormRow label={lang === "pt" ? "Refresh rate" : "Refresh rate"}>
           <select
             value={values["setting.refreshrate_numerator"] ?? "0"}
             onChange={(e) => {
@@ -164,7 +166,7 @@ export default function VideoSection({
             }}
           >
             {REFRESH_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value}>{opt.label}</option>
+              <option key={opt.value} value={opt.value}>{lang === "pt" ? opt.pt : opt.en}</option>
             ))}
           </select>
         </FormRow>
@@ -174,12 +176,12 @@ export default function VideoSection({
             value={values["setting.mat_vsync"] ?? "0"}
             onChange={(e) => onChange("setting.mat_vsync", e.target.value)}
           >
-            <option value="1">Ativado</option>
-            <option value="0">Desativado</option>
+            <option value="1">{lang === "pt" ? "Ativado" : "On"}</option>
+            <option value="0">{lang === "pt" ? "Desativado" : "Off"}</option>
           </select>
         </FormRow>
 
-        <FormRow label="Monitor">
+        <FormRow label={lang === "pt" ? "Monitor" : "Monitor"}>
           <input
             value={values["setting.monitor_index"] ?? "0"}
             onChange={(e) => onChange("setting.monitor_index", e.target.value)}
@@ -188,26 +190,26 @@ export default function VideoSection({
       </div>
 
       <div className="card" style={{ boxShadow: "none" }}>
-        <h4 style={{ marginTop: 0 }}>Avancado</h4>
+        <h4 style={{ marginTop: 0 }}>{lang === "pt" ? "Avancado" : "Advanced"}</h4>
         <div className="grid-2">
-          <FormRow label="Shader quality">
+          <FormRow label={lang === "pt" ? "Shader quality" : "Shader quality"}>
             <select
               value={values["setting.shaderquality"] ?? "0"}
               onChange={(e) => onChange("setting.shaderquality", e.target.value)}
             >
               {QUALITY.map((opt) => (
-                <option key={opt.value} value={opt.value}>{opt.label}</option>
+                <option key={opt.value} value={opt.value}>{lang === "pt" ? opt.pt : opt.en}</option>
               ))}
             </select>
           </FormRow>
 
-          <FormRow label="Texture filtering">
+          <FormRow label={lang === "pt" ? "Texture filtering" : "Texture filtering"}>
             <select
               value={values["setting.r_texturefilteringquality"] ?? "2"}
               onChange={(e) => onChange("setting.r_texturefilteringquality", e.target.value)}
             >
               {TEXTURE_FILTER.map((opt) => (
-                <option key={opt.value} value={opt.value}>{opt.label}</option>
+                <option key={opt.value} value={opt.value}>{lang === "pt" ? opt.pt : opt.en}</option>
               ))}
             </select>
           </FormRow>
@@ -218,7 +220,7 @@ export default function VideoSection({
               onChange={(e) => onChange("setting.msaa_samples", e.target.value)}
             >
               {MSAA.map((opt) => (
-                <option key={opt.value} value={opt.value}>{opt.label}</option>
+                <option key={opt.value} value={opt.value}>{lang === "pt" ? opt.pt : opt.en}</option>
               ))}
             </select>
           </FormRow>
@@ -228,61 +230,61 @@ export default function VideoSection({
               value={values["setting.r_csgo_cmaa_enable"] ?? "0"}
               onChange={(e) => onChange("setting.r_csgo_cmaa_enable", e.target.value)}
             >
-              <option value="1">Ativado</option>
-              <option value="0">Desativado</option>
+              <option value="1">{lang === "pt" ? "Ativado" : "On"}</option>
+              <option value="0">{lang === "pt" ? "Desativado" : "Off"}</option>
             </select>
           </FormRow>
 
-          <FormRow label="Sombras">
+          <FormRow label={lang === "pt" ? "Sombras" : "Shadows"}>
             <select
               value={values["setting.videocfg_shadow_quality"] ?? "2"}
               onChange={(e) => onChange("setting.videocfg_shadow_quality", e.target.value)}
             >
               {SHADOWS.map((opt) => (
-                <option key={opt.value} value={opt.value}>{opt.label}</option>
+                <option key={opt.value} value={opt.value}>{lang === "pt" ? opt.pt : opt.en}</option>
               ))}
             </select>
           </FormRow>
 
-          <FormRow label="Sombras dinamicas">
+          <FormRow label={lang === "pt" ? "Sombras dinamicas" : "Dynamic shadows"}>
             <select
               value={values["setting.videocfg_dynamic_shadows"] ?? "1"}
               onChange={(e) => onChange("setting.videocfg_dynamic_shadows", e.target.value)}
             >
-              <option value="1">Todas</option>
-              <option value="0">Desativado</option>
+              <option value="1">{lang === "pt" ? "Todas" : "All"}</option>
+              <option value="0">{lang === "pt" ? "Desativado" : "Off"}</option>
             </select>
           </FormRow>
 
-          <FormRow label="Texturas">
+          <FormRow label={lang === "pt" ? "Texturas" : "Textures"}>
             <select
               value={values["setting.videocfg_texture_detail"] ?? "0"}
               onChange={(e) => onChange("setting.videocfg_texture_detail", e.target.value)}
             >
               {QUALITY.map((opt) => (
-                <option key={opt.value} value={opt.value}>{opt.label}</option>
+                <option key={opt.value} value={opt.value}>{lang === "pt" ? opt.pt : opt.en}</option>
               ))}
             </select>
           </FormRow>
 
-          <FormRow label="Particulas">
+          <FormRow label={lang === "pt" ? "Particulas" : "Particles"}>
             <select
               value={values["setting.videocfg_particle_detail"] ?? "0"}
               onChange={(e) => onChange("setting.videocfg_particle_detail", e.target.value)}
             >
               {QUALITY.map((opt) => (
-                <option key={opt.value} value={opt.value}>{opt.label}</option>
+                <option key={opt.value} value={opt.value}>{lang === "pt" ? opt.pt : opt.en}</option>
               ))}
             </select>
           </FormRow>
 
-          <FormRow label="Occlusao de ambiente">
+          <FormRow label={lang === "pt" ? "Occlusao de ambiente" : "Ambient occlusion"}>
             <select
               value={values["setting.videocfg_ao_detail"] ?? "0"}
               onChange={(e) => onChange("setting.videocfg_ao_detail", e.target.value)}
             >
               {AO.map((opt) => (
-                <option key={opt.value} value={opt.value}>{opt.label}</option>
+                <option key={opt.value} value={opt.value}>{lang === "pt" ? opt.pt : opt.en}</option>
               ))}
             </select>
           </FormRow>
@@ -293,7 +295,7 @@ export default function VideoSection({
               onChange={(e) => onChange("setting.videocfg_hdr_detail", e.target.value)}
             >
               {HDR.map((opt) => (
-                <option key={opt.value} value={opt.value}>{opt.label}</option>
+                <option key={opt.value} value={opt.value}>{lang === "pt" ? opt.pt : opt.en}</option>
               ))}
             </select>
           </FormRow>
@@ -304,18 +306,18 @@ export default function VideoSection({
               onChange={(e) => onChange("setting.videocfg_fsr_detail", e.target.value)}
             >
               {FSR.map((opt) => (
-                <option key={opt.value} value={opt.value}>{opt.label}</option>
+                <option key={opt.value} value={opt.value}>{lang === "pt" ? opt.pt : opt.en}</option>
               ))}
             </select>
           </FormRow>
 
-          <FormRow label="Baixa latencia">
+          <FormRow label={lang === "pt" ? "Baixa latencia" : "Low latency"}>
             <select
               value={values["setting.r_low_latency"] ?? "0"}
               onChange={(e) => onChange("setting.r_low_latency", e.target.value)}
             >
-              <option value="1">Ativado</option>
-              <option value="0">Desativado</option>
+              <option value="1">{lang === "pt" ? "Ativado" : "On"}</option>
+              <option value="0">{lang === "pt" ? "Desativado" : "Off"}</option>
             </select>
           </FormRow>
         </div>

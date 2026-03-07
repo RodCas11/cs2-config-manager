@@ -1,5 +1,6 @@
 ﻿import { useEffect, useState } from "react";
 import FormRow from "../components/FormRow";
+import { useI18n } from "../lib/i18n";
 
 function normalizeKey(event: KeyboardEvent): string {
   if (event.code.startsWith("Key")) return event.code.slice(3).toLowerCase();
@@ -18,6 +19,7 @@ export default function AudioSection({
   onChange: (name: string, value: string) => void;
 }) {
   const [listening, setListening] = useState(false);
+  const { lang } = useI18n();
 
   useEffect(() => {
     if (!listening) return;
@@ -34,78 +36,78 @@ export default function AudioSection({
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       <div className="grid-2">
-        <FormRow label="Volume geral (volume)">
+        <FormRow label={lang === "pt" ? "Volume geral (volume)" : "Master volume (volume)"}>
           <input
             value={values.volume ?? "0.6"}
             onChange={(e) => onChange("volume", e.target.value)}
           />
         </FormRow>
-        <FormRow label="VOIP volume (voice_scale)">
+        <FormRow label={lang === "pt" ? "VOIP volume (voice_scale)" : "VOIP volume (voice_scale)"}>
           <input
             value={values.voice_scale ?? "0.5"}
             onChange={(e) => onChange("voice_scale", e.target.value)}
           />
         </FormRow>
-        <FormRow label="Audio latency (snd_mixahead)">
+        <FormRow label={lang === "pt" ? "Audio latency (snd_mixahead)" : "Audio latency (snd_mixahead)"}>
           <input
             value={values.snd_mixahead ?? "0.025"}
             onChange={(e) => onChange("snd_mixahead", e.target.value)}
           />
         </FormRow>
-        <FormRow label="Headphone EQ (snd_headphone_eq)">
+        <FormRow label={lang === "pt" ? "Headphone EQ (snd_headphone_eq)" : "Headphone EQ (snd_headphone_eq)"}>
           <select
             value={values.snd_headphone_eq ?? "1"}
             onChange={(e) => onChange("snd_headphone_eq", e.target.value)}
           >
-            <option value="1">Ligado</option>
-            <option value="0">Desligado</option>
+            <option value="1">{lang === "pt" ? "Ligado" : "On"}</option>
+            <option value="0">{lang === "pt" ? "Desligado" : "Off"}</option>
           </select>
         </FormRow>
-        <FormRow label="Voice activation (voice_vox)">
+        <FormRow label={lang === "pt" ? "Voice activation (voice_vox)" : "Voice activation (voice_vox)"}>
           <select
             value={values.voice_vox ?? "0"}
             onChange={(e) => onChange("voice_vox", e.target.value)}
           >
-            <option value="1">Ligado</option>
-            <option value="0">Desligado</option>
+            <option value="1">{lang === "pt" ? "Ligado" : "On"}</option>
+            <option value="0">{lang === "pt" ? "Desligado" : "Off"}</option>
           </select>
         </FormRow>
       </div>
 
       <div className="card" style={{ boxShadow: "none" }}>
-        <h4 style={{ marginTop: 0 }}>Boost de audio</h4>
+        <h4 style={{ marginTop: 0 }}>{lang === "pt" ? "Boost de audio" : "Audio boost"}</h4>
         <div className="grid-2">
-          <FormRow label="Modo do boost">
+          <FormRow label={lang === "pt" ? "Modo do boost" : "Boost mode"}>
             <select
               value={values.cs2cm_audio_boost_mode ?? "hold"}
               onChange={(e) => onChange("cs2cm_audio_boost_mode", e.target.value)}
             >
-              <option value="hold">Segurar</option>
-              <option value="toggle">Alternar</option>
+              <option value="hold">{lang === "pt" ? "Segurar" : "Hold"}</option>
+              <option value="toggle">{lang === "pt" ? "Alternar" : "Toggle"}</option>
             </select>
           </FormRow>
-          <FormRow label="Tecla do boost">
+          <FormRow label={lang === "pt" ? "Tecla do boost" : "Boost key"}>
             <div className="inline">
               <input
                 value={values.cs2cm_audio_boost_key ?? ""}
-                placeholder="ex: mouse4"
+                placeholder={lang === "pt" ? "ex: mouse4" : "e.g.: mouse4"}
                 onChange={(e) => onChange("cs2cm_audio_boost_key", e.target.value)}
               />
               <button
                 className={listening ? "btn-primary" : "btn-ghost"}
                 onClick={() => setListening(true)}
               >
-                {listening ? "Pressione uma tecla" : "Capturar tecla"}
+                {listening ? (lang === "pt" ? "Pressione uma tecla" : "Press a key") : (lang === "pt" ? "Capturar tecla" : "Capture key")}
               </button>
             </div>
           </FormRow>
-          <FormRow label="Volume ao segurar">
+          <FormRow label={lang === "pt" ? "Volume ao segurar" : "Volume when held"}>
             <input
               value={values.cs2cm_audio_boost_on ?? "1.0"}
               onChange={(e) => onChange("cs2cm_audio_boost_on", e.target.value)}
             />
           </FormRow>
-          <FormRow label="Volume ao soltar">
+          <FormRow label={lang === "pt" ? "Volume ao soltar" : "Volume when released"}>
             <input
               value={values.cs2cm_audio_boost_off ?? values.volume ?? "0.6"}
               onChange={(e) => onChange("cs2cm_audio_boost_off", e.target.value)}

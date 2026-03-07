@@ -1,4 +1,5 @@
 ﻿import { useEffect, useState } from "react";
+import { useI18n } from "../lib/i18n";
 
 export default function PresetsSection({
   onApply
@@ -8,6 +9,7 @@ export default function PresetsSection({
   const [presets, setPresets] = useState<
     { id: string; name: string; values: Record<string, string> }[]
   >([]);
+  const { lang } = useI18n();
 
   useEffect(() => {
     fetch("/presets.json")
@@ -21,7 +23,7 @@ export default function PresetsSection({
         <div key={preset.id} className="card" style={{ boxShadow: "none" }}>
           <h4>{preset.name}</h4>
           <button className="btn-primary" onClick={() => onApply(preset.values)}>
-            Aplicar
+            {lang === "pt" ? "Aplicar" : "Apply"}
           </button>
         </div>
       ))}

@@ -1,4 +1,5 @@
 ﻿import { Profile } from "../lib/profile";
+import { useI18n } from "../lib/i18n";
 
 export default function ProfilesSection({
   profiles,
@@ -11,6 +12,7 @@ export default function ProfilesSection({
   onSelect: (id: string) => void;
   onDelete: (id: string) => void;
 }) {
+  const { lang } = useI18n();
   return (
     <div className="grid-2">
       {profiles.map((profile) => (
@@ -18,10 +20,10 @@ export default function ProfilesSection({
           <h4>{profile.name}</h4>
           <div className="inline">
             <button className="btn-ghost" onClick={() => onSelect(profile.id)}>
-              {profile.id === currentId ? "Ativo" : "Carregar"}
+              {profile.id === currentId ? (lang === "pt" ? "Ativo" : "Active") : (lang === "pt" ? "Carregar" : "Load")}
             </button>
             <button className="btn-warn" onClick={() => onDelete(profile.id)}>
-              Excluir
+              {lang === "pt" ? "Excluir" : "Delete"}
             </button>
           </div>
         </div>

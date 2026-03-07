@@ -1,4 +1,6 @@
-﻿export default function SettingsSection({
+﻿import { useI18n } from "../lib/i18n";
+
+export default function SettingsSection({
   cfgPath,
   userCfgPath,
   onDetect,
@@ -21,32 +23,32 @@
   onImportUser: () => void;
   onGenerateAutoexec: () => void;
 }) {
+  const { t } = useI18n();
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       <div className="notice">
-        Pasta cfg (game): {cfgPath ?? "Nao configurada"}
+        {t("settings.cfgPath")}: {cfgPath ?? t("common.notConfigured")}
         <div style={{ marginTop: 6, color: "#6a5e52" }}>
-          Tipico: C:\Program Files (x86)\Steam\steamapps\common\Counter-Strike Global Offensive\game\csgo\cfg
-          (ou D:\Steam\steamapps\..., E:\Steam\steamapps\...)
+          {t("settings.cfgTip")}
         </div>
       </div>
       <div className="inline">
-        <button className="btn-ghost" onClick={onDetect}>Detectar cfg</button>
-        <button className="btn-ghost" onClick={onChoose}>Selecionar cfg</button>
-        <button className="btn-ghost" onClick={onLoadAutoexec}>Ler autoexec</button>
-        <button className="btn-ghost" onClick={onLoadConfig}>Ler config.cfg</button>
-        <button className="btn-primary" onClick={onGenerateAutoexec}>Gerar autoexec</button>
+        <button className="btn-ghost" onClick={onDetect}>{t("settings.detectCfg")}</button>
+        <button className="btn-ghost" onClick={onChoose}>{t("settings.selectCfg")}</button>
+        <button className="btn-ghost" onClick={onLoadAutoexec}>{t("settings.loadAutoexec")}</button>
+        <button className="btn-ghost" onClick={onLoadConfig}>{t("settings.loadConfig")}</button>
+        <button className="btn-primary" onClick={onGenerateAutoexec}>{t("settings.generateAutoexec")}</button>
       </div>
       <div className="notice">
-        Pasta userdata: {userCfgPath ?? "Nao configurada"}
+        {t("settings.userPath")}: {userCfgPath ?? t("common.notConfigured")}
         <div style={{ marginTop: 6, color: "#6a5e52" }}>
-          Tipico: C:\Program Files (x86)\Steam\userdata\&lt;steamid&gt;\730\local\cfg
+          {t("settings.userTip")}
         </div>
       </div>
       <div className="inline">
-        <button className="btn-ghost" onClick={onDetectUserCfg}>Detectar userdata</button>
-        <button className="btn-ghost" onClick={onChooseUserCfg}>Selecionar userdata</button>
-        <button className="btn-primary" onClick={onImportUser}>Importar do usuario</button>
+        <button className="btn-ghost" onClick={onDetectUserCfg}>{t("settings.detectUser")}</button>
+        <button className="btn-ghost" onClick={onChooseUserCfg}>{t("settings.selectUser")}</button>
+        <button className="btn-primary" onClick={onImportUser}>{t("settings.importUser")}</button>
       </div>
     </div>
   );

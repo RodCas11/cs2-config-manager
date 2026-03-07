@@ -1,4 +1,5 @@
 ﻿import { CvarDef } from "../lib/profile";
+import { useI18n } from "../lib/i18n";
 
 export default function CvarTable({
   rows,
@@ -9,13 +10,14 @@ export default function CvarTable({
   values: Record<string, string>;
   onChange: (name: string, value: string) => void;
 }) {
+  const { lang } = useI18n();
   return (
     <table className="table">
       <thead>
         <tr>
-          <th>Nome</th>
-          <th>Valor</th>
-          <th>Descricao</th>
+          <th>{lang === "pt" ? "Nome" : "Name"}</th>
+          <th>{lang === "pt" ? "Valor" : "Value"}</th>
+          <th>{lang === "pt" ? "Descricao" : "Description"}</th>
         </tr>
       </thead>
       <tbody>

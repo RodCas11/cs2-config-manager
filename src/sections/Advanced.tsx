@@ -1,6 +1,7 @@
 ﻿import { useMemo, useState } from "react";
 import { CvarsBase } from "../lib/profile";
 import CvarTable from "../components/CvarTable";
+import { useI18n } from "../lib/i18n";
 
 export default function AdvancedSection({
   cvarsBase,
@@ -16,6 +17,7 @@ export default function AdvancedSection({
   onCustomLinesChange: (lines: string[]) => void;
 }) {
   const [search, setSearch] = useState("");
+  const { lang } = useI18n();
 
   const rows = useMemo(() => {
     const flat = cvarsBase.categories.flatMap((cat) => cat.items);
@@ -31,13 +33,13 @@ export default function AdvancedSection({
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       <input
-        placeholder="Buscar cvar por nome, descricao ou categoria"
+        placeholder={lang === "pt" ? "Buscar cvar por nome, descricao ou categoria" : "Search cvar by name, description or category"}
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
       <CvarTable rows={rows} values={values} onChange={onChange} />
       <div className="form-row">
-        <label>Comandos extras (um por linha)</label>
+        <label>{lang === "pt" ? "Comandos extras (um por linha)" : "Extra commands (one per line)"}</label>
         <textarea
           value={customLines.join("\n")}
           onChange={(e) => onCustomLinesChange(e.target.value.split("\n"))}

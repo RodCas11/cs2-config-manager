@@ -1,8 +1,9 @@
-import FormRow from "../components/FormRow";
+﻿import FormRow from "../components/FormRow";
+import { useI18n } from "../lib/i18n";
 
 const BOOL_OPTIONS = [
-  { value: "1", label: "Sim" },
-  { value: "0", label: "Nao" }
+  { value: "1", pt: "Sim", en: "Yes" },
+  { value: "0", pt: "Nao", en: "No" }
 ];
 
 export default function MouseSection({
@@ -12,28 +13,29 @@ export default function MouseSection({
   values: Record<string, string>;
   onChange: (name: string, value: string) => void;
 }) {
+  const { lang } = useI18n();
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
       <div className="grid-2">
-        <FormRow label="Sensibilidade (sensitivity)">
+        <FormRow label={lang === "pt" ? "Sensibilidade (sensitivity)" : "Sensitivity (sensitivity)"}>
           <input
             value={values.sensitivity ?? "1.2"}
             onChange={(e) => onChange("sensitivity", e.target.value)}
           />
         </FormRow>
-        <FormRow label="Zoom sensitivity (zoom_sensitivity_ratio)">
+        <FormRow label={lang === "pt" ? "Zoom sensitivity (zoom_sensitivity_ratio)" : "Zoom sensitivity (zoom_sensitivity_ratio)"}>
           <input
             value={values.zoom_sensitivity_ratio ?? "1.0"}
             onChange={(e) => onChange("zoom_sensitivity_ratio", e.target.value)}
           />
         </FormRow>
-        <FormRow label="Raw input (m_rawinput)">
+        <FormRow label={lang === "pt" ? "Raw input (m_rawinput)" : "Raw input (m_rawinput)"}>
           <select
             value={values.m_rawinput ?? "1"}
             onChange={(e) => onChange("m_rawinput", e.target.value)}
           >
             {BOOL_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value}>{opt.label}</option>
+              <option key={opt.value} value={opt.value}>{lang === "pt" ? opt.pt : opt.en}</option>
             ))}
           </select>
         </FormRow>
@@ -49,46 +51,46 @@ export default function MouseSection({
             onChange={(e) => onChange("m_yaw", e.target.value)}
           />
         </FormRow>
-        <FormRow label="Sensitivity Y scale (sensitivity_y_scale)">
+        <FormRow label={lang === "pt" ? "Sensitivity Y scale (sensitivity_y_scale)" : "Sensitivity Y scale (sensitivity_y_scale)"}>
           <input
             value={values.sensitivity_y_scale ?? "1.0"}
             onChange={(e) => onChange("sensitivity_y_scale", e.target.value)}
           />
         </FormRow>
-        <FormRow label="Debounce zoom (cl_debounce_zoom)">
+        <FormRow label={lang === "pt" ? "Debounce zoom (cl_debounce_zoom)" : "Debounce zoom (cl_debounce_zoom)"}>
           <select
             value={values.cl_debounce_zoom ?? "1"}
             onChange={(e) => onChange("cl_debounce_zoom", e.target.value)}
           >
             {BOOL_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value}>{opt.label}</option>
+              <option key={opt.value} value={opt.value}>{lang === "pt" ? opt.pt : opt.en}</option>
             ))}
           </select>
         </FormRow>
-        <FormRow label="Auto rezoom (cl_sniper_auto_rezoom)">
+        <FormRow label={lang === "pt" ? "Auto rezoom (cl_sniper_auto_rezoom)" : "Auto rezoom (cl_sniper_auto_rezoom)"}>
           <select
             value={values.cl_sniper_auto_rezoom ?? "1"}
             onChange={(e) => onChange("cl_sniper_auto_rezoom", e.target.value)}
           >
             {BOOL_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value}>{opt.label}</option>
+              <option key={opt.value} value={opt.value}>{lang === "pt" ? opt.pt : opt.en}</option>
             ))}
           </select>
         </FormRow>
-        <FormRow label="Usar scancode (input_button_code_is_scan_code_scd)">
+        <FormRow label={lang === "pt" ? "Usar scancode (input_button_code_is_scan_code_scd)" : "Use scancode (input_button_code_is_scan_code_scd)"}>
           <select
             value={values.input_button_code_is_scan_code_scd ?? "1"}
             onChange={(e) => onChange("input_button_code_is_scan_code_scd", e.target.value)}
           >
             {BOOL_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value}>{opt.label}</option>
+              <option key={opt.value} value={opt.value}>{lang === "pt" ? opt.pt : opt.en}</option>
             ))}
           </select>
         </FormRow>
       </div>
 
       <div className="card" style={{ boxShadow: "none" }}>
-        <h4 style={{ marginTop: 0 }}>Joystick (opcional)</h4>
+        <h4 style={{ marginTop: 0 }}>{lang === "pt" ? "Joystick (opcional)" : "Joystick (optional)"}</h4>
         <div className="grid-2">
           <FormRow label="joy_movement_stick">
             <select
@@ -96,7 +98,7 @@ export default function MouseSection({
               onChange={(e) => onChange("joy_movement_stick", e.target.value)}
             >
               {BOOL_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>{opt.label}</option>
+                <option key={opt.value} value={opt.value}>{lang === "pt" ? opt.pt : opt.en}</option>
               ))}
             </select>
           </FormRow>
@@ -202,7 +204,7 @@ export default function MouseSection({
               onChange={(e) => onChange("joy_axisx_relative", e.target.value)}
             >
               {BOOL_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>{opt.label}</option>
+                <option key={opt.value} value={opt.value}>{lang === "pt" ? opt.pt : opt.en}</option>
               ))}
             </select>
           </FormRow>
@@ -212,7 +214,7 @@ export default function MouseSection({
               onChange={(e) => onChange("joy_axisy_relative", e.target.value)}
             >
               {BOOL_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>{opt.label}</option>
+                <option key={opt.value} value={opt.value}>{lang === "pt" ? opt.pt : opt.en}</option>
               ))}
             </select>
           </FormRow>
@@ -222,7 +224,7 @@ export default function MouseSection({
               onChange={(e) => onChange("joy_axisz_relative", e.target.value)}
             >
               {BOOL_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>{opt.label}</option>
+                <option key={opt.value} value={opt.value}>{lang === "pt" ? opt.pt : opt.en}</option>
               ))}
             </select>
           </FormRow>
@@ -232,7 +234,7 @@ export default function MouseSection({
               onChange={(e) => onChange("joy_axisu_relative", e.target.value)}
             >
               {BOOL_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>{opt.label}</option>
+                <option key={opt.value} value={opt.value}>{lang === "pt" ? opt.pt : opt.en}</option>
               ))}
             </select>
           </FormRow>
@@ -242,7 +244,7 @@ export default function MouseSection({
               onChange={(e) => onChange("joy_axisv_relative", e.target.value)}
             >
               {BOOL_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>{opt.label}</option>
+                <option key={opt.value} value={opt.value}>{lang === "pt" ? opt.pt : opt.en}</option>
               ))}
             </select>
           </FormRow>
@@ -252,7 +254,7 @@ export default function MouseSection({
               onChange={(e) => onChange("joy_axisr_relative", e.target.value)}
             >
               {BOOL_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>{opt.label}</option>
+                <option key={opt.value} value={opt.value}>{lang === "pt" ? opt.pt : opt.en}</option>
               ))}
             </select>
           </FormRow>
