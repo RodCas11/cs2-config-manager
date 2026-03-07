@@ -1,0 +1,49 @@
+﻿name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+          cache: npm
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build app (Tauri)
+        run: npm run tauri:build
+
+      - name: Read version
+        id: get_version
+        shell: pwsh
+        run: |
+          $json = Get-Content -Raw src-tauri/tauri.conf.json | ConvertFrom-Json
+          "version=$($json.version)" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.get_version.outputs.version }}
+          name: v${{ steps.get_version.outputs.version }}
+          generate_release_notes: true
+          files: |
+            src-tauri/target/release/cs2-config-manager.exe
+            src-tauri/target/release/bundle/nsis/CS2 Config Manager_*.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
