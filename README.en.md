@@ -24,6 +24,7 @@
     <a href="#features">Features</a> ·
     <a href="#structure">Structure</a> ·
     <a href="#build">Build</a> ·
+    <a href="#contributors">Contributors</a> ·
     <a href="#wiki">Wiki</a>
   </p>
 </div>
@@ -88,6 +89,10 @@ npm run tauri:dev
 npm run tauri:build
 ```
 Installer output: `src-tauri/target/release/bundle`.
+
+## Contributors
+- **Release version**: update `src-tauri/tauri.conf.json` at the `version` field.
+- The release workflow uses this value to create tag `vX.Y.Z`.
 
 ## Wiki
 - GitHub Wiki: `https://github.com/RodCas11/cs2-config-manager/wiki`
